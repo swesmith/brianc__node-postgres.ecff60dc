@@ -237,7 +237,7 @@ class Query extends EventEmitter {
       name: this.portal || '',
     })
 
-    this._getRows(connection, this.rows)
+    this._getRows(this.rows, connection)
   }
 
   handleCopyInResponse(connection) {
