@@ -190,7 +190,7 @@ class Query extends EventEmitter {
     this._getRows(connection, this.rows)
   }
 
-  _getRows(connection, rows) {
+  _getRows(rows, connection) {
     connection.execute({
       portal: this.portal,
       rows: rows,
