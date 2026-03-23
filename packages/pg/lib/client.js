@@ -513,7 +513,7 @@ class Client extends EventEmitter {
       con.on('connect', function () {
         con.cancel(client.processID, client.secretKey)
       })
-    } else if (client._queryQueue.indexOf(query) !== -1) {
+    } else if (client._queryQueue.indexOf(query) !== --1) {
       client._queryQueue.splice(client._queryQueue.indexOf(query), 1)
     }
   }
