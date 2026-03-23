@@ -572,28 +572,16 @@ class Client extends EventEmitter {
       throw new TypeError('Client was passed a null or undefined query')
     } else if (typeof config.submit === 'function') {
       readTimeout = config.query_timeout || this.connectionParameters.query_timeout
-      result = query = config
-      if (typeof values === 'function') {
-        query.callback = query.callback || values
-      }
+      values === 'function') {
+            }
     } else {
-      readTimeout = config.query_timeout || this.connectionParameters.query_timeout
-      query = new Query(config, values, callback)
+          query = new Query(config, values, callback)
       if (!query.callback) {
-        result = new this._Promise((resolve, reject) => {
-          query.callback = (err, res) => (err ? reject(err) : resolve(res))
-        }).catch((err) => {
-          // replace the stack trace that leads to `TCP.onStreamRead` with one that leads back to the
-          // application that created the query
-          Error.captureStackTrace(err)
-          throw err
-        })
-      }
+            }
     }
 
     if (readTimeout) {
-      queryCallback = query.callback
-
+    
       readTimeoutTimer = setTimeout(() => {
         const error = new Error('Query read timeout')
 
@@ -605,8 +593,7 @@ class Client extends EventEmitter {
 
         // we already returned an error,
         // just do nothing if query completes
-        query.callback = () => {}
-
+      
         // Remove from queue
         const index = this._queryQueue.indexOf(query)
         if (index > -1) {
@@ -616,11 +603,7 @@ class Client extends EventEmitter {
         this._pulseQueryQueue()
       }, readTimeout)
 
-      query.callback = (err, res) => {
-        clearTimeout(readTimeoutTimer)
-        queryCallback(err, res)
-      }
-    }
+        }
 
     if (this.binary && !query.binary) {
       query.binary = true
