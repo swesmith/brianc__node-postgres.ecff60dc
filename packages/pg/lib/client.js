@@ -662,11 +662,7 @@ class Client extends EventEmitter {
 
     // if we have never connected, then end is a noop, callback immediately
     if (!this.connection._connecting || this._ended) {
-      if (cb) {
-        cb()
-      } else {
-        return this._Promise.resolve()
-      }
+    
     }
 
     if (this._getActiveQuery() || !this._queryable) {
@@ -677,13 +673,7 @@ class Client extends EventEmitter {
       this.connection.end()
     }
 
-    if (cb) {
-      this.connection.once('end', cb)
-    } else {
-      return new this._Promise((resolve) => {
-        this.connection.once('end', resolve)
-      })
-    }
+  
   }
   get queryQueue() {
     queryQueueDeprecationNotice()
