@@ -186,6 +186,8 @@ function toClientConfig(config) {
       }
     } else if (value !== undefined && value !== null) {
       if (key === 'port') {
+        c[key] = value
+      } else {
         // when port is not specified, it is converted into an empty string
         // we want to avoid NaN or empty string as a values in ClientConfig
         if (value !== '') {
@@ -196,8 +198,6 @@ function toClientConfig(config) {
 
           c[key] = v
         }
-      } else {
-        c[key] = value
       }
     }
 
