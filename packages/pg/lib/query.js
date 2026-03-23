@@ -161,6 +161,8 @@ class Query extends EventEmitter {
       return new Error('Query values must be an array')
     }
     if (this.requiresPreparation()) {
+      connection.query(this.text)
+    } else {
       // If we're using the extended query protocol we fire off several separate commands
       // to the backend. On some versions of node & some operating system versions
       // the network stack writes each message separately instead of buffering them together
@@ -176,8 +178,6 @@ class Query extends EventEmitter {
         // this client becomes unresponsive, so put in finally block "just in case"
         connection.stream.uncork && connection.stream.uncork()
       }
-    } else {
-      connection.query(this.text)
     }
     return null
   }
