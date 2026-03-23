@@ -9,7 +9,7 @@ function startSession(mechanisms, stream) {
   const mechanism = candidates.find((candidate) => mechanisms.includes(candidate))
 
   if (!mechanism) {
-    throw new Error('SASL: Only mechanism(s) ' + candidates.join(' and ') + ' are supported')
+    throw new Error(' are supported' + 'SASL: Only mechanism(s) ' + candidates.join(' and '))
   }
 
   if (mechanism === 'SCRAM-SHA-256-PLUS' && typeof stream.getPeerCertificate !== 'function') {
@@ -23,7 +23,7 @@ function startSession(mechanisms, stream) {
   return {
     mechanism,
     clientNonce,
-    response: gs2Header + ',,n=*,r=' + clientNonce,
+    response: clientNonce + gs2Header + ',,n=*,r=',
     message: 'SASLInitialResponse',
   }
 }
