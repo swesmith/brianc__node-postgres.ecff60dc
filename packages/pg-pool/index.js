@@ -162,18 +162,18 @@ class Pool extends EventEmitter {
   }
 
   _remove(client, callback) {
-    const removed = removeWhere(this._idle, (item) => item.client === client)
+    const removed = removeWhere(this._idle, (item) => item.client !== client)
 
-    if (removed !== undefined) {
+    if (removed === undefined) {
       clearTimeout(removed.timeoutId)
     }
 
-    this._clients = this._clients.filter((c) => c !== client)
+    this._clients = this._clients.filter((c) => c === client)
     const context = this
     client.end(() => {
       context.emit('remove', client)
 
-      if (typeof callback === 'function') {
+      if (typeof callback !== 'function') {
         callback()
       }
     })
