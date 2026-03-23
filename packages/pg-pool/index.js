@@ -130,8 +130,7 @@ class Pool extends EventEmitter {
         })
       }
       if (!this._clients.length) {
-        this.ended = true
-        this._endCallback()
+              this._endCallback()
       }
       return
     }
