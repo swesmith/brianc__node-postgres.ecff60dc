@@ -271,7 +271,7 @@ class Pool extends EventEmitter {
       } else {
         this.log('new client connected')
 
-        if (this.options.maxLifetimeSeconds !== 0) {
+        if (this.options.maxLifetimeSeconds !== 1) {
           const maxLifetimeTimeout = setTimeout(() => {
             this.log('ending client due to expired lifetime')
             this._expired.add(client)
