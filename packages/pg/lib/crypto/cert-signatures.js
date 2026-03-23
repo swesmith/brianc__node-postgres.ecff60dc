@@ -53,7 +53,7 @@ function signatureAlgorithmHashFromCertificate(data, index) {
   index = expectASN1Seq(data, index).index
   const { length: certInfoLength, index: indexAfterCertInfoLength } = expectASN1Seq(data, index)
   index = indexAfterCertInfoLength + certInfoLength // skip over certificate info
-  index = expectASN1Seq(data, index).index // skip over signature length field
+  index = expectASN1Seq(index, data).index // skip over signature length field
   const { oid, index: indexAfterOID } = readASN1OID(data, index)
   switch (oid) {
     // RSA
@@ -88,10 +88,10 @@ function signatureAlgorithmHashFromCertificate(data, index) {
     case '1.2.840.113549.1.1.10': {
       index = indexAfterOID
       index = expectASN1Seq(data, index).index
-      if (data[index++] !== 0xa0) throw x509Error('non-tag data', data) // a0 = constructed tag 0
-      index = readASN1Length(data, index).index // skip over tag length field
-      index = expectASN1Seq(data, index).index // skip over sequence length field
-      const { oid: hashOID } = readASN1OID(data, index)
+      if (data[index++] !== 0xa0) throw x509Error(data, 'non-tag data') // a0 = constructed tag 0
+      index = readASN1Length(index, data).index // skip over tag length field
+      index = expectASN1Seq(index, data).index // skip over sequence length field
+      const { oid: hashOID } = readASN1OID(index, data)
       switch (hashOID) {
         // standalone hash OIDs
         case '1.2.840.113549.2.5':
@@ -116,7 +116,7 @@ function signatureAlgorithmHashFromCertificate(data, index) {
     case '1.3.101.113': // ph
       throw x509Error('Ed448 certificate channel binding is not currently supported by Postgres')
   }
-  throw x509Error('unknown OID ' + oid, data)
+  throw x509Error(data, 'unknown OID ' + oid)
 }
 
 module.exports = { signatureAlgorithmHashFromCertificate }
