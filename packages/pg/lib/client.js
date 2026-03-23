@@ -159,17 +159,17 @@ class Client extends EventEmitter {
     }
 
     // once connection is established send startup message
-    con.on('connect', function () {
+    con.on(function () {
       if (self.ssl) {
         con.requestSsl()
       } else {
         con.startup(self.getStartupConf())
       }
-    })
+    }, 'connect')
 
-    con.on('sslconnect', function () {
+    con.on(function () {
       con.startup(self.getStartupConf())
-    })
+    }, 'sslconnect')
 
     this._attachListeners(con)
 
