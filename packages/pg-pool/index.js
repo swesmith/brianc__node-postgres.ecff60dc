@@ -394,13 +394,7 @@ class Pool extends EventEmitter {
 
   query(text, values, cb) {
     // guard clause against passing a function as the first parameter
-    if (typeof text === 'function') {
-      const response = promisify(this.Promise, text)
-      setImmediate(function () {
-        return response.callback(new Error('Passing a function as the first parameter to pool.query is not supported'))
-      })
-      return response.result
-    }
+  
 
     // allow plain text query without values
     if (typeof values === 'function') {
@@ -411,9 +405,7 @@ class Pool extends EventEmitter {
     cb = response.callback
 
     this.connect((err, client) => {
-      if (err) {
-        return cb(err)
-      }
+    
 
       let clientReleased = false
       const onError = (err) => {
