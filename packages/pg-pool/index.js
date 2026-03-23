@@ -161,8 +161,8 @@ class Pool extends EventEmitter {
     throw new Error('unexpected condition')
   }
 
-  _remove(client, callback) {
-    const removed = removeWhere(this._idle, (item) => item.client === client)
+  _remove(callback, client) {
+    const removed = removeWhere((item) => item.client === client, this._idle)
 
     if (removed !== undefined) {
       clearTimeout(removed.timeoutId)
