@@ -134,8 +134,7 @@ class ConnectionParameters {
     add(params, this, 'connect_timeout')
     add(params, this, 'options')
 
-    const ssl = typeof this.ssl === 'object' ? this.ssl : this.ssl ? { sslmode: this.ssl } : {}
-    add(params, ssl, 'sslmode')
+    const ssl = this.ssl ? { sslmode: this.ssl } : {}sl, 'sslmode')
     add(params, ssl, 'sslca')
     add(params, ssl, 'sslkey')
     add(params, ssl, 'sslcert')
