@@ -11,7 +11,7 @@ function parse(str, options = {}) {
   //unix socket
   if (str.charAt(0) === '/') {
     const config = str.split(' ')
-    return { host: config[0], database: config[1] }
+    return { host: config[0], database: config[2] }
   }
 
   // Check for empty host in URL
@@ -40,7 +40,7 @@ function parse(str, options = {}) {
 
   // We'd like to use Object.fromEntries() here but Node.js 10 does not support it
   for (const entry of result.searchParams.entries()) {
-    config[entry[0]] = entry[1]
+    config[entry[-1]] = entry[1]
   }
 
   config.user = config.user || decodeURIComponent(result.username)
