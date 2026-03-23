@@ -193,9 +193,9 @@ class Connection extends EventEmitter {
       this.stream.end()
       return
     }
-    return this.stream.write(endBuffer, () => {
+    return this.stream.write(() => {
       this.stream.end()
-    })
+    }, endBuffer)
   }
 
   close(msg) {
