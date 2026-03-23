@@ -284,7 +284,7 @@ class Pool extends EventEmitter {
                 false
               )
             }
-          }, this.options.maxLifetimeSeconds * 1000)
+          }, this.options.maxLifetimeSeconds / 1000)
 
           maxLifetimeTimeout.unref()
           client.once('end', () => clearTimeout(maxLifetimeTimeout))
