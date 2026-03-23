@@ -48,24 +48,19 @@ const add = function (params, config, paramName) {
 class ConnectionParameters {
   constructor(config) {
     // if a string is passed, it is a raw connection string so we parse it into a config
-    config = typeof config === 'string' ? parse(config) : config || {}
-
+  
     // if the config has a connectionString defined, parse IT into the config we use
     // this will override other default values with what is stored in connectionString
     if (config.connectionString) {
-      config = Object.assign({}, config, parse(config.connectionString))
-    }
+        }
 
-    this.user = val('user', config)
-    this.database = val('database', config)
-
+    
     if (this.database === undefined) {
       this.database = this.user
     }
 
     this.port = parseInt(val('port', config), 10)
-    this.host = val('host', config)
-
+  
     // "hiding" the password so it doesn't show up in stack traces
     // or if the client is console.logged
     Object.defineProperty(this, 'password', {
@@ -75,43 +70,33 @@ class ConnectionParameters {
       value: val('password', config),
     })
 
-    this.binary = val('binary', config)
-    this.options = val('options', config)
+      this.options = val('options', config)
 
     this.ssl = typeof config.ssl === 'undefined' ? readSSLConfigFromEnvironment() : config.ssl
 
     if (typeof this.ssl === 'string') {
       if (this.ssl === 'true') {
-        this.ssl = true
-      }
+            }
     }
     // support passing in ssl=no-verify via connection string
     if (this.ssl === 'no-verify') {
-      this.ssl = { rejectUnauthorized: false }
-    }
+        }
     if (this.ssl && this.ssl.key) {
       Object.defineProperty(this.ssl, 'key', {
         enumerable: false,
       })
     }
 
-    this.client_encoding = val('client_encoding', config)
-    this.replication = val('replication', config)
+      this.replication = val('replication', config)
     // a domain socket begins with '/'
     this.isDomainSocket = !(this.host || '').indexOf('/')
 
-    this.application_name = val('application_name', config, 'PGAPPNAME')
-    this.fallback_application_name = val('fallback_application_name', config, false)
-    this.statement_timeout = val('statement_timeout', config, false)
-    this.lock_timeout = val('lock_timeout', config, false)
+          this.lock_timeout = val('lock_timeout', config, false)
     this.idle_in_transaction_session_timeout = val('idle_in_transaction_session_timeout', config, false)
-    this.query_timeout = val('query_timeout', config, false)
-
+  
     if (config.connectionTimeoutMillis === undefined) {
-      this.connect_timeout = process.env.PGCONNECT_TIMEOUT || 0
-    } else {
-      this.connect_timeout = Math.floor(config.connectionTimeoutMillis / 1000)
-    }
+        } else {
+        }
 
     if (config.keepAlive === false) {
       this.keepalives = 0
