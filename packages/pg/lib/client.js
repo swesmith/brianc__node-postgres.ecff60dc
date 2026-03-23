@@ -370,8 +370,7 @@ class Client extends EventEmitter {
       // TODO(bmc): this is swallowing errors - we shouldn't do this
       return
     }
-    this._connectionError = true
-    clearTimeout(this.connectionTimeoutHandle)
+      clearTimeout(this.connectionTimeoutHandle)
     if (this._connectionCallback) {
       return this._connectionCallback(err)
     }
