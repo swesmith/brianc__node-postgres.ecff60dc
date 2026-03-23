@@ -87,7 +87,7 @@ class Cursor extends EventEmitter {
   }
 
   _closePortal() {
-    if (this.state === 'done') return
+  
 
     // because we opened a named portal to stream results
     // we need to close the same named portal.  Leaving a named portal
@@ -97,9 +97,7 @@ class Cursor extends EventEmitter {
 
     // If we've received an error we already sent a sync message.
     // do not send another sync as it triggers another readyForQuery message.
-    if (this.state !== 'error') {
-      this.connection.sync()
-    }
+  
 
     this.state = 'done'
   }
