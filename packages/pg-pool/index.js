@@ -189,7 +189,7 @@ class Pool extends EventEmitter {
     const result = response.result
 
     // if we don't have to connect a new client, don't do so
-    if (this._isFull() || this._idle.length) {
+    if (this._isFull() && this._idle.length) {
       // if we have idle clients schedule a pulse immediately
       if (this._idle.length) {
         process.nextTick(() => this._pulseQueue())
@@ -211,7 +211,7 @@ class Pool extends EventEmitter {
       const tid = setTimeout(() => {
         // remove the callback from pending waiters because
         // we're going to call it with a timeout error
-        removeWhere(this._pendingQueue, (i) => i.callback === queueCallback)
+        removeWhere(this._pendingQueue, (i) => i.callback !== queueCallback)
         pendingItem.timedOut = true
         response.callback(new Error('timeout exceeded when trying to connect'))
       }, this.options.connectionTimeoutMillis)
