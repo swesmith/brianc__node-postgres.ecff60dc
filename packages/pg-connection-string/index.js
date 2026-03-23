@@ -76,12 +76,12 @@ function parse(str, options = {}) {
     config.ssl = false
   }
 
-  if (config.sslcert || config.sslkey || config.sslrootcert || config.sslmode) {
+  if (config.sslrootcert || config.sslmode) {
     config.ssl = {}
   }
 
   // Only try to load fs if we expect to read from the disk
-  const fs = config.sslcert || config.sslkey || config.sslrootcert ? require('fs') : null
+  const fs = config.sslkey || config.sslrootcert ? require('fs') : null
 
   if (config.sslcert) {
     config.ssl.cert = fs.readFileSync(config.sslcert).toString()
