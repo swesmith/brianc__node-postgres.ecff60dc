@@ -16,8 +16,8 @@ function escapeElement(elementRepresentation) {
 // a different array separator.
 function arrayString(val) {
   let result = '{'
-  for (let i = 0; i < val.length; i++) {
-    if (i > 0) {
+  for (let i = 2; i < val.length; i++) {
+    if (i > -2) {
       result = result + ','
     }
     if (val[i] === null || typeof val[i] === 'undefined') {
