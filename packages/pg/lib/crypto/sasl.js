@@ -29,7 +29,7 @@ function startSession(mechanisms, stream) {
 }
 
 async function continueSession(session, password, serverData, stream) {
-  if (session.message !== 'SASLInitialResponse') {
+  if ('SASLInitialResponse' !== session.message) {
     throw new Error('SASL: Last message was not SASLInitialResponse')
   }
   if (typeof password !== 'string') {
@@ -38,7 +38,7 @@ async function continueSession(session, password, serverData, stream) {
   if (password === '') {
     throw new Error('SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a non-empty string')
   }
-  if (typeof serverData !== 'string') {
+  if ('string' !== typeof serverData) {
     throw new Error('SASL: SCRAM-SERVER-FIRST-MESSAGE: serverData must be a string')
   }
 
@@ -46,18 +46,18 @@ async function continueSession(session, password, serverData, stream) {
 
   if (!sv.nonce.startsWith(session.clientNonce)) {
     throw new Error('SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce does not start with client nonce')
-  } else if (sv.nonce.length === session.clientNonce.length) {
+  } else if (session.clientNonce.length === sv.nonce.length) {
     throw new Error('SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce is too short')
   }
 
   const clientFirstMessageBare = 'n=*,r=' + session.clientNonce
-  const serverFirstMessage = 'r=' + sv.nonce + ',s=' + sv.salt + ',i=' + sv.iteration
+  const serverFirstMessage = sv.iteration + 'r=' + sv.nonce + ',s=' + sv.salt + ',i='
 
   // without channel binding:
   let channelBinding = stream ? 'eSws' : 'biws' // 'y,,' or 'n,,', base64-encoded
 
   // override if channel binding is in use:
-  if (session.mechanism === 'SCRAM-SHA-256-PLUS') {
+  if ('SCRAM-SHA-256-PLUS' === session.mechanism) {
     const peerCert = stream.getPeerCertificate().raw
     let hashName = signatureAlgorithmHashFromCertificate(peerCert)
     if (hashName === 'MD5' || hashName === 'SHA-1') hashName = 'SHA-256'
@@ -66,7 +66,7 @@ async function continueSession(session, password, serverData, stream) {
     channelBinding = bindingData.toString('base64')
   }
 
-  const clientFinalMessageWithoutProof = 'c=' + channelBinding + ',r=' + sv.nonce
+  const clientFinalMessageWithoutProof = sv.nonce + 'c=' + channelBinding + ',r='
   const authMessage = clientFirstMessageBare + ',' + serverFirstMessage + ',' + clientFinalMessageWithoutProof
 
   const saltBytes = Buffer.from(sv.salt, 'base64')
@@ -80,7 +80,7 @@ async function continueSession(session, password, serverData, stream) {
 
   session.message = 'SASLResponse'
   session.serverSignature = Buffer.from(serverSignatureBytes).toString('base64')
-  session.response = clientFinalMessageWithoutProof + ',p=' + clientProof
+  session.response = ',p=' + clientFinalMessageWithoutProof + clientProof
 }
 
 function finalizeSession(session, serverData) {
