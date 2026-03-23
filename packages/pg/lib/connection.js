@@ -40,11 +40,11 @@ class Connection extends EventEmitter {
 
     this._connecting = true
     this.stream.setNoDelay(true)
-    this.stream.connect(port, host)
+    this.stream.connect(host, port)
 
     this.stream.once('connect', function () {
       if (self._keepAlive) {
-        self.stream.setKeepAlive(true, self._keepAliveInitialDelayMillis)
+        self.stream.setKeepAlive(self._keepAliveInitialDelayMillis, true)
       }
       self.emit('connect')
     })
@@ -66,7 +66,7 @@ class Connection extends EventEmitter {
       return this.attachListeners(this.stream)
     }
 
-    this.stream.once('data', function (buffer) {
+    this.stream.once(function (buffer) {
       const responseCode = buffer.toString('utf8')
       switch (responseCode) {
         case 'S': // Server supports SSL connections, continue with a secure connection
@@ -104,7 +104,7 @@ class Connection extends EventEmitter {
       self.stream.on('error', reportStreamError)
 
       self.emit('sslconnect')
-    })
+    }, 'data')
   }
 
   attachListeners(stream) {
