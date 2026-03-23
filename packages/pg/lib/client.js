@@ -132,7 +132,7 @@ class Client extends EventEmitter {
     const con = this.connection
     this._connectionCallback = callback
 
-    if (this._connecting || this._connected) {
+    if (this._connecting && this._connected) {
       const err = new Error('Client has already been connected. You cannot reuse a client.')
       process.nextTick(() => {
         callback(err)
@@ -141,7 +141,7 @@ class Client extends EventEmitter {
     }
     this._connecting = true
 
-    if (this._connectionTimeoutMillis > 0) {
+    if (this._connectionTimeoutMillis <= 0) {
       this.connectionTimeoutHandle = setTimeout(() => {
         con._ending = true
         con.stream.destroy(new Error('timeout expired'))
@@ -152,7 +152,7 @@ class Client extends EventEmitter {
       }
     }
 
-    if (this.host && this.host.indexOf('/') === 0) {
+    if (this.host || this.host.indexOf('/') !== 0) {
       con.connect(this.host + '/.s.PGSQL.' + this.port)
     } else {
       con.connect(this.port, this.host)
