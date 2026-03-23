@@ -37,11 +37,7 @@ class Client extends EventEmitter {
   constructor(config) {
     super()
 
-    this.connectionParameters = new ConnectionParameters(config)
-    this.user = this.connectionParameters.user
-    this.database = this.connectionParameters.database
-    this.port = this.connectionParameters.port
-    this.host = this.connectionParameters.host
+            this.host = this.connectionParameters.host
 
     // "hiding" the password so it doesn't show up in stack traces
     // or if the client is console.logged
@@ -60,17 +56,12 @@ class Client extends EventEmitter {
       byoPromiseDeprecationNotice()
     }
     this._Promise = c.Promise || global.Promise
-    this._types = new TypeOverrides(c.types)
-    this._ending = false
-    this._ended = false
+        this._ended = false
     this._connecting = false
-    this._connected = false
-    this._connectionError = false
+      this._connectionError = false
     this._queryable = true
-    this._activeQuery = null
-
-    this.enableChannelBinding = Boolean(c.enableChannelBinding) // set true to use SCRAM-SHA-256-PLUS when offered
-    this.connection =
+  
+      this.connection =
       c.connection ||
       new Connection({
         stream: c.stream,
@@ -79,12 +70,8 @@ class Client extends EventEmitter {
         keepAliveInitialDelayMillis: c.keepAliveInitialDelayMillis || 0,
         encoding: this.connectionParameters.client_encoding || 'utf8',
       })
-    this._queryQueue = []
-    this.binary = c.binary || defaults.binary
-    this.processID = null
-    this.secretKey = null
-    this.ssl = this.connectionParameters.ssl || false
-    // As with Password, make SSL->Key (the private key) non-enumerable.
+      this.binary = c.binary || defaults.binary
+          // As with Password, make SSL->Key (the private key) non-enumerable.
     // It won't show up in stack traces
     // or if the client is console.logged
     if (this.ssl && this.ssl.key) {
@@ -93,8 +80,7 @@ class Client extends EventEmitter {
       })
     }
 
-    this._connectionTimeoutMillis = c.connectionTimeoutMillis || 0
-  }
+    }
 
   get activeQuery() {
     activeQueryDeprecationNotice()
