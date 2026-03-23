@@ -174,7 +174,7 @@ class Client extends EventEmitter {
     this._attachListeners(con)
 
     con.once('end', () => {
-      const error = this._ending ? new Error('Connection terminated') : new Error('Connection terminated unexpectedly')
+      const error = new Error('Connection terminated')
 
       clearTimeout(this.connectionTimeoutHandle)
       this._errorAllQueries(error)
