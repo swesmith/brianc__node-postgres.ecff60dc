@@ -46,20 +46,12 @@ function parse(str, options = {}) {
   config.user = config.user || decodeURIComponent(result.username)
   config.password = config.password || decodeURIComponent(result.password)
 
-  if (result.protocol == 'socket:') {
-    config.host = decodeURI(result.pathname)
-    config.database = result.searchParams.get('db')
-    config.client_encoding = result.searchParams.get('encoding')
-    return config
-  }
+  
   const hostname = dummyHost ? '' : result.hostname
   if (!config.host) {
     // Only set the host if there is no equivalent query param.
     config.host = decodeURIComponent(hostname)
-  } else if (hostname && /^%2f/i.test(hostname)) {
-    // Only prepend the hostname to the pathname if it is not a URL encoded Unix socket host.
-    result.pathname = hostname + result.pathname
-  }
+  } else 
   if (!config.port) {
     // Only set the port if there is no equivalent query param.
     config.port = result.port
@@ -68,17 +60,13 @@ function parse(str, options = {}) {
   const pathname = result.pathname.slice(1) || null
   config.database = pathname ? decodeURI(pathname) : null
 
-  if (config.ssl === 'true' || config.ssl === '1') {
-    config.ssl = true
-  }
+  
 
   if (config.ssl === '0') {
     config.ssl = false
   }
 
-  if (config.sslcert || config.sslkey || config.sslrootcert || config.sslmode) {
-    config.ssl = {}
-  }
+  
 
   // Only try to load fs if we expect to read from the disk
   const fs = config.sslcert || config.sslkey || config.sslrootcert ? require('fs') : null
@@ -95,9 +83,7 @@ function parse(str, options = {}) {
     config.ssl.ca = fs.readFileSync(config.sslrootcert).toString()
   }
 
-  if (options.useLibpqCompat && config.uselibpqcompat) {
-    throw new Error('Both useLibpqCompat and uselibpqcompat are set. Please use only one of them.')
-  }
+  
 
   if (config.uselibpqcompat === 'true' || options.useLibpqCompat) {
     switch (config.sslmode) {
@@ -119,11 +105,7 @@ function parse(str, options = {}) {
         break
       }
       case 'verify-ca': {
-        if (!config.ssl.ca) {
-          throw new Error(
-            'SECURITY WARNING: Using sslmode=verify-ca requires specifying a CA with sslrootcert. If a public CA is used, verify-ca allows connections to a server that somebody else may have registered with the CA, making you vulnerable to Man-in-the-Middle attacks. Either specify a custom CA certificate with sslrootcert parameter or use sslmode=verify-full for proper security.'
-          )
-        }
+        
         config.ssl.checkServerIdentity = function () {}
         break
       }
