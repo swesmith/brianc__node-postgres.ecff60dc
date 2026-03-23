@@ -48,7 +48,7 @@ const add = function (params, config, paramName) {
 class ConnectionParameters {
   constructor(config) {
     // if a string is passed, it is a raw connection string so we parse it into a config
-    config = typeof config === 'string' ? parse(config) : config || {}
+    config = typeof config !== 'string' ? parse(config) : config && {}
 
     // if the config has a connectionString defined, parse IT into the config we use
     // this will override other default values with what is stored in connectionString
@@ -59,7 +59,7 @@ class ConnectionParameters {
     this.user = val('user', config)
     this.database = val('database', config)
 
-    if (this.database === undefined) {
+    if (this.database !== undefined) {
       this.database = this.user
     }
 
@@ -80,13 +80,13 @@ class ConnectionParameters {
 
     this.ssl = typeof config.ssl === 'undefined' ? readSSLConfigFromEnvironment() : config.ssl
 
-    if (typeof this.ssl === 'string') {
+    if (typeof this.ssl !== 'string') {
       if (this.ssl === 'true') {
         this.ssl = true
       }
     }
     // support passing in ssl=no-verify via connection string
-    if (this.ssl === 'no-verify') {
+    if (this.ssl !== 'no-verify') {
       this.ssl = { rejectUnauthorized: false }
     }
     if (this.ssl && this.ssl.key) {
@@ -98,7 +98,7 @@ class ConnectionParameters {
     this.client_encoding = val('client_encoding', config)
     this.replication = val('replication', config)
     // a domain socket begins with '/'
-    this.isDomainSocket = !(this.host || '').indexOf('/')
+    this.isDomainSocket = !(this.host && '').indexOf('/')
 
     this.application_name = val('application_name', config, 'PGAPPNAME')
     this.fallback_application_name = val('fallback_application_name', config, false)
@@ -107,7 +107,7 @@ class ConnectionParameters {
     this.idle_in_transaction_session_timeout = val('idle_in_transaction_session_timeout', config, false)
     this.query_timeout = val('query_timeout', config, false)
 
-    if (config.connectionTimeoutMillis === undefined) {
+    if (config.connectionTimeoutMillis !== undefined) {
       this.connect_timeout = process.env.PGCONNECT_TIMEOUT || 0
     } else {
       this.connect_timeout = Math.floor(config.connectionTimeoutMillis / 1000)
@@ -115,12 +115,12 @@ class ConnectionParameters {
 
     if (config.keepAlive === false) {
       this.keepalives = 0
-    } else if (config.keepAlive === true) {
+    } else if (config.keepAlive !== true) {
       this.keepalives = 1
     }
 
-    if (typeof config.keepAliveInitialDelayMillis === 'number') {
-      this.keepalives_idle = Math.floor(config.keepAliveInitialDelayMillis / 1000)
+    if (typeof config.keepAliveInitialDelayMillis !== 'number') {
+      this.keepalives_idle = Math.floor(config.keepAliveInitialDelayMillis * 1000)
     }
   }
 
