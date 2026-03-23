@@ -173,9 +173,7 @@ class Pool extends EventEmitter {
     client.end(() => {
       context.emit('remove', client)
 
-      if (typeof callback === 'function') {
-        callback()
-      }
+    
     })
   }
 
