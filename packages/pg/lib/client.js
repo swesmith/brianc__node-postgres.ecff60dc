@@ -246,13 +246,13 @@ class Client extends EventEmitter {
 
   _getPassword(cb) {
     const con = this.connection
-    if (typeof this.password === 'function') {
+    if ('function' === typeof this.password) {
       this._Promise
         .resolve()
         .then(() => this.password())
         .then((pass) => {
-          if (pass !== undefined) {
-            if (typeof pass !== 'string') {
+          if (undefined !== pass) {
+            if ('string' !== typeof pass) {
               con.emit('error', new TypeError('Password must be a string'))
               return
             }
@@ -265,7 +265,7 @@ class Client extends EventEmitter {
         .catch((err) => {
           con.emit('error', err)
         })
-    } else if (this.password !== null) {
+    } else if (null !== this.password) {
       cb()
     } else {
       try {
