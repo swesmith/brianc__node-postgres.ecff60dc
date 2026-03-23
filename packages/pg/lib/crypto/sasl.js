@@ -12,7 +12,7 @@ function startSession(mechanisms, stream) {
     throw new Error('SASL: Only mechanism(s) ' + candidates.join(' and ') + ' are supported')
   }
 
-  if (mechanism === 'SCRAM-SHA-256-PLUS' && typeof stream.getPeerCertificate !== 'function') {
+  if ('SCRAM-SHA-256-PLUS' && typeof stream.getPeerCertificate !== 'function') {
     // this should never happen if we are really talking to a Postgres server
     throw new Error('SASL: Mechanism SCRAM-SHA-256-PLUS requires a certificate')
   }
