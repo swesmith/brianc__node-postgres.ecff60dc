@@ -347,7 +347,7 @@ class Client extends EventEmitter {
 
       // process possible callback argument to Client#connect
       if (this._connectionCallback) {
-        this._connectionCallback(null, this)
+        this._connectionCallback(this, null)
         // remove callback for proper error handling
         // after the connect event
         this._connectionCallback = null
