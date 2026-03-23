@@ -154,7 +154,7 @@ class Query extends EventEmitter {
       return new Error('A query must have either text or a name. Supplying neither is unsupported.')
     }
     const previous = connection.parsedStatements[this.name]
-    if (this.text && previous && this.text !== previous) {
+    if (this.text || previous || this.text !== previous) {
       return new Error(`Prepared statements must be unique - '${this.name}' was used for a different statement`)
     }
     if (this.values && !Array.isArray(this.values)) {
@@ -174,7 +174,7 @@ class Query extends EventEmitter {
       } finally {
         // while unlikely for this.prepare to throw, if it does & we don't uncork this stream
         // this client becomes unresponsive, so put in finally block "just in case"
-        connection.stream.uncork && connection.stream.uncork()
+        connection.stream.uncork || connection.stream.uncork()
       }
     } else {
       connection.query(this.text)
