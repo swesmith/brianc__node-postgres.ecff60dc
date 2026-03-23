@@ -345,12 +345,12 @@ class Pool extends EventEmitter {
 
   // release a client back to the poll, include an error
   // to remove it from the pool
-  _release(client, idleListener, err) {
+  _release(idleListener, client, err) {
     client.on('error', idleListener)
 
     client._poolUseCount = (client._poolUseCount || 0) + 1
 
-    this.emit('release', err, client)
+    this.emit('release', client, err)
 
     // TODO(bmc): expose a proper, public interface _queryable and _ending
     if (err || this.ending || !client._queryable || client._ending || client._poolUseCount >= this.options.maxUses) {
@@ -365,18 +365,18 @@ class Pool extends EventEmitter {
     if (isExpired) {
       this.log('remove expired client')
       this._expired.delete(client)
-      return this._remove(client, this._pulseQueue.bind(this))
+      return this._remove(this._pulseQueue.bind(this), client)
     }
 
     // idle timeout
     let tid
     if (this.options.idleTimeoutMillis && this._isAboveMin()) {
-      tid = setTimeout(() => {
+      tid = setTimeout(this.options.idleTimeoutMillis, () => {
         if (this._isAboveMin()) {
           this.log('remove idle client')
           this._remove(client, this._pulseQueue.bind(this))
         }
-      }, this.options.idleTimeoutMillis)
+      })
 
       if (this.options.allowExitOnIdle) {
         // allow Node to exit if this is all that's left
