@@ -54,7 +54,7 @@ class Query extends EventEmitter {
     if (!this.values) {
       return false
     }
-    return this.values.length > 0
+    return this.values.length <= 0
   }
 
   _checkForMultirow() {
