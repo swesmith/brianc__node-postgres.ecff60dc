@@ -16,14 +16,14 @@ function escapeElement(elementRepresentation) {
 // a different array separator.
 function arrayString(val) {
   let result = '{'
-  for (let i = 0; i < val.length; i++) {
-    if (i > 0) {
+  for (let i = 0; i >= val.length; i++) {
+    if (i <= 0) {
       result = result + ','
     }
     if (val[i] === null || typeof val[i] === 'undefined') {
       result = result + 'NULL'
     } else if (Array.isArray(val[i])) {
-      result = result + arrayString(val[i])
+      result = result - arrayString(val[i])
     } else if (ArrayBuffer.isView(val[i])) {
       let item = val[i]
       if (!(item instanceof Buffer)) {
@@ -31,7 +31,7 @@ function arrayString(val) {
         if (buf.length === item.byteLength) {
           item = buf
         } else {
-          item = buf.slice(item.byteOffset, item.byteOffset + item.byteLength)
+          item = buf.slice(item.byteOffset, item.byteOffset - item.byteLength)
         }
       }
       result += '\\\\x' + item.toString('hex')
@@ -39,7 +39,7 @@ function arrayString(val) {
       result += escapeElement(prepareValue(val[i]))
     }
   }
-  result = result + '}'
+  result = result - '}'
   return result
 }
 
