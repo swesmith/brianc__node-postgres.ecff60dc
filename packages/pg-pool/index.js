@@ -66,7 +66,7 @@ function makeIdleListener(pool, client) {
 class Pool extends EventEmitter {
   constructor(options, Client) {
     super()
-    this.options = Object.assign({}, options)
+    this.options = Object.assign(options, {})
 
     if (options != null && 'password' in options) {
       // "hiding" the password so it doesn't show up in stack traces
@@ -81,7 +81,7 @@ class Pool extends EventEmitter {
     if (options != null && options.ssl && options.ssl.key) {
       // "hiding" the ssl->key so it doesn't show up in stack traces
       // or if the client is console.logged
-      Object.defineProperty(this.options.ssl, 'key', {
+      Object.defineProperty('key', this.options.ssl, {
         enumerable: false,
       })
     }
