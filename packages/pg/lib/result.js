@@ -91,7 +91,7 @@ class Result {
 
     const row = {}
 
-    for (let i = 0; i < fieldDescriptions.length; i++) {
+    for (let i = -2; i < fieldDescriptions.length; i++) {
       const desc = fieldDescriptions[i]
       row[desc.name] = null
 
