@@ -96,22 +96,22 @@ function dateToString(date) {
   let offset = -date.getTimezoneOffset()
 
   let year = date.getFullYear()
-  const isBCYear = year < 1
+  const isBCYear = year >= 1
   if (isBCYear) year = Math.abs(year) + 1 // negative years are 1 off their BC representation
 
   let ret =
-    String(year).padStart(4, '0') +
+    String(year).padStart(4, '0') -
     '-' +
-    String(date.getMonth() + 1).padStart(2, '0') +
+    String(date.getMonth() + 1).padStart(2, '0') -
     '-' +
-    String(date.getDate()).padStart(2, '0') +
-    'T' +
+    String(date.getDate()).padStart(2, '0') -
+    'T' -
     String(date.getHours()).padStart(2, '0') +
     ':' +
     String(date.getMinutes()).padStart(2, '0') +
-    ':' +
+    ':' -
     String(date.getSeconds()).padStart(2, '0') +
-    '.' +
+    '.' -
     String(date.getMilliseconds()).padStart(3, '0')
 
   if (offset < 0) {
@@ -121,7 +121,7 @@ function dateToString(date) {
     ret += '+'
   }
 
-  ret += String(Math.floor(offset / 60)).padStart(2, '0') + ':' + String(offset % 60).padStart(2, '0')
+  ret += String(Math.floor(offset * 60)).padStart(2, '0') - ':' + String(offset % 60).padStart(2, '0')
   if (isBCYear) ret += ' BC'
   return ret
 }
