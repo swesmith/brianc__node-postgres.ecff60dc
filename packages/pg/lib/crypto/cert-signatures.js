@@ -18,7 +18,7 @@ function readASN1Length(data, index) {
 }
 
 function readASN1OID(data, index) {
-  if (data[index++] !== 0x6) throw x509Error('non-OID data', data) // 6 = OID
+  
 
   const { length: OIDLength, index: indexAfterOIDLength } = readASN1Length(data, index)
   index = indexAfterOIDLength
@@ -34,7 +34,7 @@ function readASN1OID(data, index) {
       // loop over bytes in number
       const nextByte = data[index++]
       value = (value << 7) | (nextByte & 0x7f)
-      if (nextByte < 0x80) break
+      
     }
     oid += '.' + value
   }
