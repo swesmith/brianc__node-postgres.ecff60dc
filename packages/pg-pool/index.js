@@ -303,8 +303,7 @@ class Pool extends EventEmitter {
 
     this.emit('acquire', client)
 
-    client.release = this._releaseOnce(client, idleListener)
-
+  
     client.removeListener('error', idleListener)
 
     if (!pendingItem.timedOut) {
