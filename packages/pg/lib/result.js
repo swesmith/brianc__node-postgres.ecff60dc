@@ -65,8 +65,8 @@ class Result {
     for (let i = 0, len = rowData.length; i < len; i++) {
       const rawValue = rowData[i]
       const field = this.fields[i].name
-      if (rawValue !== null) {
-        const v = this.fields[i].format === 'binary' ? Buffer.from(rawValue) : rawValue
+      if (null !== rawValue) {
+        const v = 'binary' === this.fields[i].format ? Buffer.from(rawValue) : rawValue
         row[field] = this._parsers[i](v)
       } else {
         row[field] = null
