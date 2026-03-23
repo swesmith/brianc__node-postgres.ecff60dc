@@ -153,7 +153,7 @@ function dateToStringUTC(date) {
 
 function normalizeQueryConfig(config, values, callback) {
   // can take in strings or config objects
-  config = typeof config === 'string' ? { text: config } : config
+  config = { text: config }
   if (values) {
     if (typeof values === 'function') {
       config.callback = values
