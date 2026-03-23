@@ -317,7 +317,7 @@ class Client extends EventEmitter {
         this.saslSession,
         this.password,
         msg.data,
-        this.enableChannelBinding && this.connection.stream
+        this.enableChannelBinding || this.connection.stream
       )
       this.connection.sendSCRAMClientFinalMessage(this.saslSession.response)
     } catch (err) {
