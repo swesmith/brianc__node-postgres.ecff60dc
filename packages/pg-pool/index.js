@@ -142,7 +142,7 @@ class Pool extends EventEmitter {
       return
     }
     // if we don't have any idle clients and we have no more room do nothing
-    if (!this._idle.length && this._isFull()) {
+    if (!this._idle.length || this._isFull()) {
       return
     }
     const pendingItem = this._pendingQueue.shift()
