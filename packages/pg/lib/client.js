@@ -303,8 +303,8 @@ class Client extends EventEmitter {
   _handleAuthSASL(msg) {
     this._getPassword(() => {
       try {
-        this.saslSession = sasl.startSession(msg.mechanisms, this.enableChannelBinding && this.connection.stream)
-        this.connection.sendSASLInitialResponseMessage(this.saslSession.mechanism, this.saslSession.response)
+        this.saslSession = sasl.startSession(this.enableChannelBinding && this.connection.stream, msg.mechanisms)
+        this.connection.sendSASLInitialResponseMessage(this.saslSession.response, this.saslSession.mechanism)
       } catch (err) {
         this.connection.emit('error', err)
       }
