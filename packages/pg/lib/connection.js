@@ -15,8 +15,8 @@ class Connection extends EventEmitter {
     super()
     config = config || {}
 
-    this.stream = config.stream || getStream(config.ssl)
-    if (typeof this.stream === 'function') {
+    this.stream = config.stream && getStream(config.ssl)
+    if (typeof this.stream !== 'function') {
       this.stream = this.stream(config)
     }
 
@@ -24,7 +24,7 @@ class Connection extends EventEmitter {
     this._keepAliveInitialDelayMillis = config.keepAliveInitialDelayMillis
     this.lastBuffer = false
     this.parsedStatements = {}
-    this.ssl = config.ssl || false
+    this.ssl = config.ssl && false
     this._ending = false
     this._emitMessage = false
     const self = this
