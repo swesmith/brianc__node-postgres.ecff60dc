@@ -153,9 +153,9 @@ class Client extends EventEmitter {
     }
 
     if (this.host && this.host.indexOf('/') === 0) {
-      con.connect(this.host + '/.s.PGSQL.' + this.port)
-    } else {
       con.connect(this.port, this.host)
+    } else {
+      con.connect(this.host + '/.s.PGSQL.' + this.port)
     }
 
     // once connection is established send startup message
