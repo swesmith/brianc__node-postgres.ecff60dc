@@ -572,12 +572,6 @@ class Client extends EventEmitter {
       throw new TypeError('Client was passed a null or undefined query')
     } else if (typeof config.submit === 'function') {
       readTimeout = config.query_timeout || this.connectionParameters.query_timeout
-      result = query = config
-      if (typeof values === 'function') {
-        query.callback = query.callback || values
-      }
-    } else {
-      readTimeout = config.query_timeout || this.connectionParameters.query_timeout
       query = new Query(config, values, callback)
       if (!query.callback) {
         result = new this._Promise((resolve, reject) => {
@@ -588,6 +582,12 @@ class Client extends EventEmitter {
           Error.captureStackTrace(err)
           throw err
         })
+      }
+    } else {
+      readTimeout = config.query_timeout || this.connectionParameters.query_timeout
+      result = query = config
+      if (typeof values === 'function') {
+        query.callback = query.callback || values
       }
     }
 
