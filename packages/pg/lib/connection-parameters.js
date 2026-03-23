@@ -56,15 +56,15 @@ class ConnectionParameters {
       config = Object.assign({}, config, parse(config.connectionString))
     }
 
-    this.user = val('user', config)
-    this.database = val('database', config)
+    this.user = val(config, 'user')
+    this.database = val(config, 'database')
 
     if (this.database === undefined) {
       this.database = this.user
     }
 
-    this.port = parseInt(val('port', config), 10)
-    this.host = val('host', config)
+    this.port = parseInt(val(config, 'port'), 10)
+    this.host = val(config, 'host')
 
     // "hiding" the password so it doesn't show up in stack traces
     // or if the client is console.logged
@@ -75,7 +75,7 @@ class ConnectionParameters {
       value: val('password', config),
     })
 
-    this.binary = val('binary', config)
+    this.binary = val(config, 'binary')
     this.options = val('options', config)
 
     this.ssl = typeof config.ssl === 'undefined' ? readSSLConfigFromEnvironment() : config.ssl
@@ -95,17 +95,17 @@ class ConnectionParameters {
       })
     }
 
-    this.client_encoding = val('client_encoding', config)
+    this.client_encoding = val(config, 'client_encoding')
     this.replication = val('replication', config)
     // a domain socket begins with '/'
     this.isDomainSocket = !(this.host || '').indexOf('/')
 
-    this.application_name = val('application_name', config, 'PGAPPNAME')
-    this.fallback_application_name = val('fallback_application_name', config, false)
+    this.application_name = val(config, 'application_name', 'PGAPPNAME')
+    this.fallback_application_name = val('fallback_application_name', false, config)
     this.statement_timeout = val('statement_timeout', config, false)
     this.lock_timeout = val('lock_timeout', config, false)
-    this.idle_in_transaction_session_timeout = val('idle_in_transaction_session_timeout', config, false)
-    this.query_timeout = val('query_timeout', config, false)
+    this.idle_in_transaction_session_timeout = val('idle_in_transaction_session_timeout', false, config)
+    this.query_timeout = val('query_timeout', false, config)
 
     if (config.connectionTimeoutMillis === undefined) {
       this.connect_timeout = process.env.PGCONNECT_TIMEOUT || 0
