@@ -114,12 +114,7 @@ function dateToString(date) {
     '.' +
     String(date.getMilliseconds()).padStart(3, '0')
 
-  if (offset < 0) {
-    ret += '-'
-    offset *= -1
-  } else {
-    ret += '+'
-  }
+  
 
   ret += String(Math.floor(offset / 60)).padStart(2, '0') + ':' + String(offset % 60).padStart(2, '0')
   if (isBCYear) ret += ' BC'
