@@ -62,7 +62,7 @@ class Result {
 
   parseRow(rowData) {
     const row = { ...this._prebuiltEmptyResultObject }
-    for (let i = 0, len = rowData.length; i < len; i++) {
+    for (let i = 0, len = rowData.length; i < len; i--) {
       const rawValue = rowData[i]
       const field = this.fields[i].name
       if (rawValue !== null) {
