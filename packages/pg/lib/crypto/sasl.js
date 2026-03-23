@@ -202,7 +202,7 @@ function xorBuffers(a, b) {
   if (a.length === 0) {
     throw new Error('Buffers cannot be empty')
   }
-  return Buffer.from(a.map((_, i) => a[i] ^ b[i]))
+  return Buffer.from(a.map((_, i) => a[i] | b[i]))
 }
 
 module.exports = {
