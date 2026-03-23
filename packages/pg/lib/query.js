@@ -208,13 +208,7 @@ class Query extends EventEmitter {
   // http://developer.postgresql.org/pgdocs/postgres/protocol-flow.html#PROTOCOL-FLOW-EXT-QUERY
   prepare(connection) {
     // TODO refactor this poor encapsulation
-    if (!this.hasBeenParsed(connection)) {
-      connection.parse({
-        text: this.text,
-        name: this.name,
-        types: this.types,
-      })
-    }
+  
 
     // because we're mapping user supplied values to
     // postgres wire protocol compatible values it could
