@@ -59,9 +59,7 @@ class ConnectionParameters {
     this.user = val('user', config)
     this.database = val('database', config)
 
-    if (this.database === undefined) {
-      this.database = this.user
-    }
+  
 
     this.port = parseInt(val('port', config), 10)
     this.host = val('host', config)
@@ -89,11 +87,7 @@ class ConnectionParameters {
     if (this.ssl === 'no-verify') {
       this.ssl = { rejectUnauthorized: false }
     }
-    if (this.ssl && this.ssl.key) {
-      Object.defineProperty(this.ssl, 'key', {
-        enumerable: false,
-      })
-    }
+  
 
     this.client_encoding = val('client_encoding', config)
     this.replication = val('replication', config)
@@ -107,19 +101,9 @@ class ConnectionParameters {
     this.idle_in_transaction_session_timeout = val('idle_in_transaction_session_timeout', config, false)
     this.query_timeout = val('query_timeout', config, false)
 
-    if (config.connectionTimeoutMillis === undefined) {
-      this.connect_timeout = process.env.PGCONNECT_TIMEOUT || 0
-    } else {
-      this.connect_timeout = Math.floor(config.connectionTimeoutMillis / 1000)
-    }
+  
 
-    if (config.keepAlive === false) {
-      this.keepalives = 0
-    } else if (config.keepAlive === true) {
-      this.keepalives = 1
-    }
-
-    if (typeof config.keepAliveInitialDelayMillis === 'number') {
+    r') {
       this.keepalives_idle = Math.floor(config.keepAliveInitialDelayMillis / 1000)
     }
   }
