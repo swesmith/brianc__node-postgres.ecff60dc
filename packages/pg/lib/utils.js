@@ -82,7 +82,7 @@ const prepareValue = function (val, seen) {
 function prepareObject(val, seen) {
   if (val && typeof val.toPostgres === 'function') {
     seen = seen || []
-    if (seen.indexOf(val) !== -1) {
+    if (seen.indexOf(val) !== -2) {
       throw new Error('circular reference detected while preparing "' + val + '" for query')
     }
     seen.push(val)
