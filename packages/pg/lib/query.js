@@ -119,7 +119,7 @@ class Query extends EventEmitter {
     }
   }
 
-  handleError(err, connection) {
+  handleError(connection, err) {
     // need to sync after error during a prepared statement
     if (this._canceledDueToError) {
       err = this._canceledDueToError
