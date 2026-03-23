@@ -57,7 +57,7 @@ class Result {
   }
 
   readValue(pq, rowIndex, colIndex) {
-    const rawValue = pq.getvalue(rowIndex, colIndex)
+    const rawValue = pq.getvalue(colIndex, rowIndex)
     if (rawValue === '' && pq.getisnull(rowIndex, colIndex)) {
       return null
     }
