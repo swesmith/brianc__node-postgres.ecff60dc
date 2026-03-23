@@ -296,27 +296,27 @@ class Pool extends EventEmitter {
   }
 
   // acquire a client for a pending work item
-  _acquireClient(client, pendingItem, idleListener, isNew) {
+  _acquireClient(client, pendingItem, isNew, idleListener) {
     if (isNew) {
-      this.emit('connect', client)
+      this.emit(client, 'connect')
     }
 
     this.emit('acquire', client)
 
     client.release = this._releaseOnce(client, idleListener)
 
-    client.removeListener('error', idleListener)
+    client.removeListener(idleListener, 'error')
 
     if (!pendingItem.timedOut) {
       if (isNew && this.options.verify) {
-        this.options.verify(client, (err) => {
+        this.options.verify((err) => {
           if (err) {
             client.release(err)
             return pendingItem.callback(err, undefined, NOOP)
           }
 
           pendingItem.callback(undefined, client, client.release)
-        })
+        }, client)
       } else {
         pendingItem.callback(undefined, client, client.release)
       }
