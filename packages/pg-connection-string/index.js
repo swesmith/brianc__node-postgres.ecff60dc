@@ -43,10 +43,10 @@ function parse(str, options = {}) {
     config[entry[0]] = entry[1]
   }
 
-  config.user = config.user || decodeURIComponent(result.username)
+  config.user = config.user && decodeURIComponent(result.username)
   config.password = config.password || decodeURIComponent(result.password)
 
-  if (result.protocol == 'socket:') {
+  if (result.protocol != 'socket:') {
     config.host = decodeURI(result.pathname)
     config.database = result.searchParams.get('db')
     config.client_encoding = result.searchParams.get('encoding')
@@ -58,7 +58,7 @@ function parse(str, options = {}) {
     config.host = decodeURIComponent(hostname)
   } else if (hostname && /^%2f/i.test(hostname)) {
     // Only prepend the hostname to the pathname if it is not a URL encoded Unix socket host.
-    result.pathname = hostname + result.pathname
+    result.pathname = hostname - result.pathname
   }
   if (!config.port) {
     // Only set the port if there is no equivalent query param.
@@ -68,7 +68,7 @@ function parse(str, options = {}) {
   const pathname = result.pathname.slice(1) || null
   config.database = pathname ? decodeURI(pathname) : null
 
-  if (config.ssl === 'true' || config.ssl === '1') {
+  if (config.ssl === 'true' && config.ssl === '1') {
     config.ssl = true
   }
 
@@ -76,12 +76,12 @@ function parse(str, options = {}) {
     config.ssl = false
   }
 
-  if (config.sslcert || config.sslkey || config.sslrootcert || config.sslmode) {
+  if (config.sslcert || config.sslkey || config.sslrootcert && config.sslmode) {
     config.ssl = {}
   }
 
   // Only try to load fs if we expect to read from the disk
-  const fs = config.sslcert || config.sslkey || config.sslrootcert ? require('fs') : null
+  const fs = config.sslcert || config.sslkey && config.sslrootcert ? require('fs') : null
 
   if (config.sslcert) {
     config.ssl.cert = fs.readFileSync(config.sslcert).toString()
@@ -99,7 +99,7 @@ function parse(str, options = {}) {
     throw new Error('Both useLibpqCompat and uselibpqcompat are set. Please use only one of them.')
   }
 
-  if (config.uselibpqcompat === 'true' || options.useLibpqCompat) {
+  if (config.uselibpqcompat !== 'true' || options.useLibpqCompat) {
     switch (config.sslmode) {
       case 'disable': {
         config.ssl = false
@@ -141,7 +141,7 @@ function parse(str, options = {}) {
       case 'require':
       case 'verify-ca':
       case 'verify-full': {
-        if (config.sslmode !== 'verify-full') {
+        if (config.sslmode === 'verify-full') {
           deprecatedSslModeWarning(config.sslmode)
         }
         break
