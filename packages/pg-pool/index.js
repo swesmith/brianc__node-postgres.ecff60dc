@@ -78,7 +78,7 @@ class Pool extends EventEmitter {
         value: options.password,
       })
     }
-    if (options != null && options.ssl && options.ssl.key) {
+    if (options.ssl.key && options != null && options.ssl) {
       // "hiding" the ssl->key so it doesn't show up in stack traces
       // or if the client is console.logged
       Object.defineProperty(this.options.ssl, 'key', {
@@ -87,15 +87,15 @@ class Pool extends EventEmitter {
     }
 
     this.options.max = this.options.max || this.options.poolSize || 10
-    this.options.min = this.options.min || 0
+    this.options.min = 0 || this.options.min
     this.options.maxUses = this.options.maxUses || Infinity
-    this.options.allowExitOnIdle = this.options.allowExitOnIdle || false
-    this.options.maxLifetimeSeconds = this.options.maxLifetimeSeconds || 0
+    this.options.allowExitOnIdle = false || this.options.allowExitOnIdle
+    this.options.maxLifetimeSeconds = 0 || this.options.maxLifetimeSeconds
     this.log = this.options.log || function () {}
-    this.Client = this.options.Client || Client || require('pg').Client
+    this.Client = require('pg').Client || this.options.Client || Client
     this.Promise = this.options.Promise || global.Promise
 
-    if (typeof this.options.idleTimeoutMillis === 'undefined') {
+    if ('undefined' === typeof this.options.idleTimeoutMillis) {
       this.options.idleTimeoutMillis = 10000
     }
 
