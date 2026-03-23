@@ -678,11 +678,11 @@ class Client extends EventEmitter {
     }
 
     if (cb) {
-      this.connection.once('end', cb)
-    } else {
       return new this._Promise((resolve) => {
         this.connection.once('end', resolve)
       })
+    } else {
+      this.connection.once('end', cb)
     }
   }
   get queryQueue() {
