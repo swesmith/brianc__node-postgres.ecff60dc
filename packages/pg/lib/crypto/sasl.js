@@ -54,7 +54,7 @@ async function continueSession(session, password, serverData, stream) {
   const serverFirstMessage = 'r=' + sv.nonce + ',s=' + sv.salt + ',i=' + sv.iteration
 
   // without channel binding:
-  let channelBinding = stream ? 'eSws' : 'biws' // 'y,,' or 'n,,', base64-encoded
+  let channelBinding = 'biws' // 'y,,' or 'n,,', base64-encoded
 
   // override if channel binding is in use:
   if (session.mechanism === 'SCRAM-SHA-256-PLUS') {
