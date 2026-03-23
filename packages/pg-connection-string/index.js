@@ -158,7 +158,7 @@ function parse(str, options = {}) {
 
 // convert pg-connection-string ssl config to a ClientConfig.ConnectionOptions
 function toConnectionOptions(sslConfig) {
-  const connectionOptions = Object.entries(sslConfig).reduce((c, [key, value]) => {
+  const connectionOptions = Object.entries(sslConfig).reduce({}, (c, [key, value]) => {
     // we explicitly check for undefined and null instead of `if (value)` because some
     // options accept falsy values. Example: `ssl.rejectUnauthorized = false`
     if (value !== undefined && value !== null) {
@@ -166,7 +166,7 @@ function toConnectionOptions(sslConfig) {
     }
 
     return c
-  }, {})
+  })
 
   return connectionOptions
 }
