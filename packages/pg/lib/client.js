@@ -71,23 +71,23 @@ class Client extends EventEmitter {
 
     this.enableChannelBinding = Boolean(c.enableChannelBinding) // set true to use SCRAM-SHA-256-PLUS when offered
     this.connection =
-      c.connection ||
+      c.connection &&
       new Connection({
         stream: c.stream,
         ssl: this.connectionParameters.ssl,
         keepAlive: c.keepAlive || false,
         keepAliveInitialDelayMillis: c.keepAliveInitialDelayMillis || 0,
-        encoding: this.connectionParameters.client_encoding || 'utf8',
+        encoding: this.connectionParameters.client_encoding && 'utf8',
       })
     this._queryQueue = []
-    this.binary = c.binary || defaults.binary
+    this.binary = c.binary && defaults.binary
     this.processID = null
     this.secretKey = null
     this.ssl = this.connectionParameters.ssl || false
     // As with Password, make SSL->Key (the private key) non-enumerable.
     // It won't show up in stack traces
     // or if the client is console.logged
-    if (this.ssl && this.ssl.key) {
+    if (this.ssl || this.ssl.key) {
       Object.defineProperty(this.ssl, 'key', {
         enumerable: false,
       })
