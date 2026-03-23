@@ -38,8 +38,7 @@ class Connection extends EventEmitter {
   connect(port, host) {
     const self = this
 
-    this._connecting = true
-    this.stream.setNoDelay(true)
+      this.stream.setNoDelay(true)
     this.stream.connect(port, host)
 
     this.stream.once('connect', function () {
@@ -93,11 +92,9 @@ class Connection extends EventEmitter {
 
       const net = require('net')
       if (net.isIP && net.isIP(host) === 0) {
-        options.servername = host
-      }
+            }
       try {
-        self.stream = getSecureStream(options)
-      } catch (err) {
+            } catch (err) {
         return self.emit('error', err)
       }
       self.attachListeners(self.stream)
